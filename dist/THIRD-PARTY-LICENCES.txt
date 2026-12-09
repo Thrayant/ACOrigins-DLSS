@@ -1,0 +1,127 @@
+﻿ACOrigins-DLSS â€” third-party licences
+=====================================
+
+This mod is original work. The components below are other people's, and are either included in
+the release or linked against by it. Each one's licence and copyright notice is reproduced here
+because that is what those licences require, and because it is true.
+
+Nothing in this file is a claim on the mod, and nothing in the mod is a claim on these.
+
+
+-------------------------------------------------------------------------------
+1. ReShade  â€”  shipped as dxgi.dll
+-------------------------------------------------------------------------------
+
+The dxgi.dll included with this mod is a MODIFIED BUILD OF RESHADE 6.8.0. The modification
+reduces its user interface to this mod's own panel; its add-on support is untouched, so other
+ReShade add-ons continue to work alongside it.
+
+Copyright (C) 2014 Patrick Mours
+All rights reserved.
+
+Redistribution and use in source and binary forms, with or without modification, are permitted
+provided that the following conditions are met:
+
+ 1. Redistributions of source code must retain the above copyright notice, this list of
+    conditions and the following disclaimer.
+
+ 2. Redistributions in binary form must reproduce the above copyright notice, this list of
+    conditions and the following disclaimer in the documentation and/or other materials provided
+    with the distribution.
+
+ 3. Neither the name of the copyright holder nor the names of its contributors may be used to
+    endorse or promote products derived from this software without specific prior written
+    permission.
+
+THIS SOFTWARE IS PROVIDED BY THE COPYRIGHT HOLDERS AND CONTRIBUTORS "AS IS" AND ANY EXPRESS OR
+IMPLIED WARRANTIES, INCLUDING, BUT NOT LIMITED TO, THE IMPLIED WARRANTIES OF MERCHANTABILITY AND
+FITNESS FOR A PARTICULAR PURPOSE ARE DISCLAIMED. IN NO EVENT SHALL THE COPYRIGHT HOLDER OR
+CONTRIBUTORS BE LIABLE FOR ANY DIRECT, INDIRECT, INCIDENTAL, SPECIAL, EXEMPLARY, OR CONSEQUENTIAL
+DAMAGES (INCLUDING, BUT NOT LIMITED TO, PROCUREMENT OF SUBSTITUTE GOODS OR SERVICES; LOSS OF USE,
+DATA, OR PROFITS; OR BUSINESS INTERRUPTION) HOWEVER CAUSED AND ON ANY THEORY OF LIABILITY, WHETHER
+IN CONTRACT, STRICT LIABILITY, OR TORT (INCLUDING NEGLIGENCE OR OTHERWISE) ARISING IN ANY WAY OUT
+OF THE USE OF THIS SOFTWARE, EVEN IF ADVISED OF THE POSSIBILITY OF SUCH DAMAGE.
+
+  Note on clause 3: neither Patrick Mours nor ReShade is used to endorse or promote this mod. The
+  mod is not affiliated with, endorsed by, or supported by the ReShade project. Please do not
+  report problems with this mod to them.
+
+
+-------------------------------------------------------------------------------
+2. AMD FidelityFX â€” RCAS  â€”  the sharpening pass
+-------------------------------------------------------------------------------
+
+The sharpening in this mod implements AMD's Robust Contrast Adaptive Sharpening. The HLSL is our
+own, written from AMD's published algorithm and constants in their FidelityFX SDK; the algorithm
+and those constants are AMD's.
+
+Copyright (C) 2023 Advanced Micro Devices, Inc.
+
+Permission is hereby granted, free of charge, to any person obtaining a copy of this software and
+associated documentation files (the "Software"), to deal in the Software without restriction,
+including without limitation the rights to use, copy, modify, merge, publish, distribute,
+sublicense, and/or sell copies of the Software, and to permit persons to whom the Software is
+furnished to do so, subject to the following conditions:
+
+The above copyright notice and this permission notice shall be included in all copies or
+substantial portions of the Software.
+
+THE SOFTWARE IS PROVIDED "AS IS", WITHOUT WARRANTY OF ANY KIND, EXPRESS OR IMPLIED, INCLUDING BUT
+NOT LIMITED TO THE WARRANTIES OF MERCHANTABILITY, FITNESS FOR A PARTICULAR PURPOSE AND
+NONINFRINGEMENT. IN NO EVENT SHALL THE AUTHORS OR COPYRIGHT HOLDERS BE LIABLE FOR ANY CLAIM,
+DAMAGES OR OTHER LIABILITY, WHETHER IN AN ACTION OF CONTRACT, TORT OR OTHERWISE, ARISING FROM, OUT
+OF OR IN CONNECTION WITH THE SOFTWARE OR THE USE OR OTHER DEALINGS IN THE SOFTWARE.
+
+
+-------------------------------------------------------------------------------
+3. Dear ImGui  â€”  the settings panel
+-------------------------------------------------------------------------------
+
+This mod's in-game panel is drawn with Dear ImGui, through ReShade's overlay.
+
+Copyright (c) 2014-2025 Omar Cornut
+
+Permission is hereby granted, free of charge, to any person obtaining a copy of this software and
+associated documentation files (the "Software"), to deal in the Software without restriction,
+including without limitation the rights to use, copy, modify, merge, publish, distribute,
+sublicense, and/or sell copies of the Software, and to permit persons to whom the Software is
+furnished to do so, subject to the following conditions:
+
+The above copyright notice and this permission notice shall be included in all copies or
+substantial portions of the Software.
+
+THE SOFTWARE IS PROVIDED "AS IS", WITHOUT WARRANTY OF ANY KIND, EXPRESS OR IMPLIED, INCLUDING BUT
+NOT LIMITED TO THE WARRANTIES OF MERCHANTABILITY, FITNESS FOR A PARTICULAR PURPOSE AND
+NONINFRINGEMENT. IN NO EVENT SHALL THE AUTHORS OR COPYRIGHT HOLDERS BE LIABLE FOR ANY CLAIM,
+DAMAGES OR OTHER LIABILITY, WHETHER IN AN ACTION OF CONTRACT, TORT OR OTHERWISE, ARISING FROM, OUT
+OF OR IN CONNECTION WITH THE SOFTWARE OR THE USE OR OTHER DEALINGS IN THE SOFTWARE.
+
+
+-------------------------------------------------------------------------------
+4. NVIDIA  â€”  DLSS (NGX) and Reflex (NvAPI)
+-------------------------------------------------------------------------------
+
+DLSS and Reflex are NVIDIA technologies. This mod links against the NVIDIA DLSS SDK and calls
+NvAPI, both subject to NVIDIA's own licence terms.
+
+  * nvngx_dlss.dll â€” NVIDIA's DLSS runtime, version 310.9.1. INCLUDED in this release, in
+    object-code form as part of this application, per section 12(c) of the NVIDIA DLSS SDK
+    licence. It is not offered separately or as a stand-alone product.
+
+  * nvapi64.dll â€” part of the NVIDIA display driver, already present on any system with one
+    installed. Not included and not redistributed. This mod loads the driver's own copy at
+    runtime; no NvAPI SDK is bundled.
+
+NVIDIA, DLSS, Reflex, GeForce and RTX are trademarks of NVIDIA Corporation. This mod is not
+affiliated with, endorsed by, or supported by NVIDIA. Please do not report problems with this mod
+to them.
+
+
+-------------------------------------------------------------------------------
+5. Assassin's Creed Origins
+-------------------------------------------------------------------------------
+
+Assassin's Creed is a trademark of Ubisoft Entertainment. This mod is an unofficial, unaffiliated
+modification and is not endorsed by or supported by Ubisoft.
+
+No game files, assets, shaders or code are included in or redistributed by this release.

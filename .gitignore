@@ -1,0 +1,51 @@
+# Build output. Note 'build/' is NOT ignored - it holds the vcxproj. Outputs go to bin/ and obj/.
+bin/
+obj/
+*.user
+*.vcxproj.filters.bak
+*.obj
+*.pdb
+*.ilk
+*.exp
+*.lib
+*.idb
+.vs/
+
+# Compiled shaders
+*.cso
+
+# Local-only: logs, dumps, captures
+*.log
+*.dmp
+*.txt.bak
+
+# Vendored SDKs are referenced by absolute path from CLAUDE.md, not copied here.
+# EXCEPTION: the ReShade add-on SDK is committed — it is header-only, ~500 KB, and pinning the
+# exact upstream release (v6.8.0) is what makes builds reproducible and provenance auditable.
+external/*/
+!external/.gitkeep
+!external/reshade/
+!external/reshade/**
+!external/imgui/
+!external/imgui/**
+
+# The ReShade fork source is a gitignored clone pinned to a tag; our changes live in
+# reshade-fork/ as patches (architecture §1a, invariant 4).
+external/reshade-src/
+
+# Staged release archive: the binaries are build outputs and vendor redistributables.
+# They are assembled by hand into dist/release/ and must never enter the repo - the DLSS
+# runtime alone is 59 MB and git keeps it forever.
+dist/release/*.dll
+dist/release/*.addon64
+
+# Staging copy of the source tree published to GitHub. Regenerated, not authored -
+# every file in it is a copy of one tracked above.
+GitHub release/
+
+# Per-build symbols written by tools/stage-release.ps1: a copy of each staged binary beside its PDB.
+dist/symbols/
+
+# Release archives written by tools/stage-release.ps1 -ZipVersion. Uploaded to Nexus and the GitHub
+# release; rebuilt from dist/release, never committed.
+dist/*.zip

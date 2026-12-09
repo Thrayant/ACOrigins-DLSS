@@ -1,0 +1,123 @@
+diff --git a/ReShade.vcxproj b/ReShade.vcxproj
+index 1948e3e8..feedaf66 100644
+--- a/ReShade.vcxproj
++++ b/ReShade.vcxproj
+@@ -120,7 +120,7 @@
+       <SDLCheck>true</SDLCheck>
+       <Optimization>Disabled</Optimization>
+       <AdditionalIncludeDirectories>$(SolutionDir)res;$(SolutionDir)source;$(SolutionDir)include;%(AdditionalIncludeDirectories)</AdditionalIncludeDirectories>
+-      <PreprocessorDefinitions>RESHADE_GUI;RESHADE_API_LIBRARY_EXPORT;RESHADE_ADDON=2;RESHADE_VERBOSE_LOG;_SILENCE_ALL_CXX17_DEPRECATION_WARNINGS;_DEBUG;%(PreprocessorDefinitions)</PreprocessorDefinitions>
++      <PreprocessorDefinitions>RESHADE_GUI;RESHADE_API_LIBRARY_EXPORT;RESHADE_ADDON=2;RESHADE_MINIMAL_GUI=1;RESHADE_VERBOSE_LOG;_SILENCE_ALL_CXX17_DEPRECATION_WARNINGS;_DEBUG;%(PreprocessorDefinitions)</PreprocessorDefinitions>
+       <DisableSpecificWarnings>6387;26812;28251;%(DisableSpecificWarnings)</DisableSpecificWarnings>
+       <ObjectFileName>$(IntDir)%(RelativeDir)</ObjectFileName>
+       <RuntimeLibrary>MultiThreadedDebug</RuntimeLibrary>
+@@ -154,7 +154,7 @@
+       <SDLCheck>true</SDLCheck>
+       <Optimization>Disabled</Optimization>
+       <AdditionalIncludeDirectories>$(SolutionDir)res;$(SolutionDir)source;$(SolutionDir)include;%(AdditionalIncludeDirectories)</AdditionalIncludeDirectories>
+-      <PreprocessorDefinitions>RESHADE_GUI;RESHADE_API_LIBRARY_EXPORT;RESHADE_ADDON=2;RESHADE_VERBOSE_LOG;_SILENCE_ALL_CXX17_DEPRECATION_WARNINGS;_DEBUG;%(PreprocessorDefinitions)</PreprocessorDefinitions>
++      <PreprocessorDefinitions>RESHADE_GUI;RESHADE_API_LIBRARY_EXPORT;RESHADE_ADDON=2;RESHADE_MINIMAL_GUI=1;RESHADE_VERBOSE_LOG;_SILENCE_ALL_CXX17_DEPRECATION_WARNINGS;_DEBUG;%(PreprocessorDefinitions)</PreprocessorDefinitions>
+       <DisableSpecificWarnings>6387;26812;28251;%(DisableSpecificWarnings)</DisableSpecificWarnings>
+       <ObjectFileName>$(IntDir)%(RelativeDir)</ObjectFileName>
+       <RuntimeLibrary>MultiThreadedDebug</RuntimeLibrary>
+@@ -188,7 +188,7 @@
+       <SDLCheck>true</SDLCheck>
+       <Optimization>Disabled</Optimization>
+       <AdditionalIncludeDirectories>$(SolutionDir)res;$(SolutionDir)source;$(SolutionDir)include;%(AdditionalIncludeDirectories)</AdditionalIncludeDirectories>
+-      <PreprocessorDefinitions>RESHADE_GUI;RESHADE_API_LIBRARY_EXPORT;RESHADE_ADDON=2;RESHADE_LOCALIZATION;RESHADE_TEST_APPLICATION;RESHADE_VERBOSE_LOG;D3D_DEBUG_INFO;_SILENCE_ALL_CXX17_DEPRECATION_WARNINGS;_DEBUG;%(PreprocessorDefinitions)</PreprocessorDefinitions>
++      <PreprocessorDefinitions>RESHADE_GUI;RESHADE_API_LIBRARY_EXPORT;RESHADE_ADDON=2;RESHADE_MINIMAL_GUI=1;RESHADE_LOCALIZATION;RESHADE_TEST_APPLICATION;RESHADE_VERBOSE_LOG;D3D_DEBUG_INFO;_SILENCE_ALL_CXX17_DEPRECATION_WARNINGS;_DEBUG;%(PreprocessorDefinitions)</PreprocessorDefinitions>
+       <DisableSpecificWarnings>6387;26812;28251;%(DisableSpecificWarnings)</DisableSpecificWarnings>
+       <ObjectFileName>$(IntDir)%(RelativeDir)</ObjectFileName>
+       <RuntimeLibrary>MultiThreadedDebug</RuntimeLibrary>
+@@ -221,7 +221,7 @@
+       <SDLCheck>true</SDLCheck>
+       <Optimization>Disabled</Optimization>
+       <AdditionalIncludeDirectories>$(SolutionDir)res;$(SolutionDir)source;$(SolutionDir)include;%(AdditionalIncludeDirectories)</AdditionalIncludeDirectories>
+-      <PreprocessorDefinitions>RESHADE_GUI;RESHADE_API_LIBRARY_EXPORT;RESHADE_ADDON=2;RESHADE_LOCALIZATION;RESHADE_TEST_APPLICATION;RESHADE_VERBOSE_LOG;D3D_DEBUG_INFO;_SILENCE_ALL_CXX17_DEPRECATION_WARNINGS;_DEBUG;%(PreprocessorDefinitions)</PreprocessorDefinitions>
++      <PreprocessorDefinitions>RESHADE_GUI;RESHADE_API_LIBRARY_EXPORT;RESHADE_ADDON=2;RESHADE_MINIMAL_GUI=1;RESHADE_LOCALIZATION;RESHADE_TEST_APPLICATION;RESHADE_VERBOSE_LOG;D3D_DEBUG_INFO;_SILENCE_ALL_CXX17_DEPRECATION_WARNINGS;_DEBUG;%(PreprocessorDefinitions)</PreprocessorDefinitions>
+       <DisableSpecificWarnings>6387;26812;28251;%(DisableSpecificWarnings)</DisableSpecificWarnings>
+       <ObjectFileName>$(IntDir)%(RelativeDir)</ObjectFileName>
+       <RuntimeLibrary>MultiThreadedDebug</RuntimeLibrary>
+@@ -255,7 +255,7 @@
+       <IntrinsicFunctions>true</IntrinsicFunctions>
+       <FunctionLevelLinking>true</FunctionLevelLinking>
+       <AdditionalIncludeDirectories>$(SolutionDir)res;$(SolutionDir)source;$(SolutionDir)include;%(AdditionalIncludeDirectories)</AdditionalIncludeDirectories>
+-      <PreprocessorDefinitions>RESHADE_GUI;RESHADE_API_LIBRARY_EXPORT;RESHADE_ADDON=2;RESHADE_LOCALIZATION;_HAS_EXCEPTIONS=0;_SILENCE_ALL_CXX17_DEPRECATION_WARNINGS;NDEBUG;%(PreprocessorDefinitions)</PreprocessorDefinitions>
++      <PreprocessorDefinitions>RESHADE_GUI;RESHADE_API_LIBRARY_EXPORT;RESHADE_ADDON=2;RESHADE_MINIMAL_GUI=1;RESHADE_LOCALIZATION;_HAS_EXCEPTIONS=0;_SILENCE_ALL_CXX17_DEPRECATION_WARNINGS;NDEBUG;%(PreprocessorDefinitions)</PreprocessorDefinitions>
+       <DisableSpecificWarnings>6387;26812;28251;%(DisableSpecificWarnings)</DisableSpecificWarnings>
+       <ObjectFileName>$(IntDir)%(RelativeDir)</ObjectFileName>
+       <RuntimeLibrary>MultiThreaded</RuntimeLibrary>
+@@ -297,7 +297,7 @@
+       <IntrinsicFunctions>true</IntrinsicFunctions>
+       <FunctionLevelLinking>true</FunctionLevelLinking>
+       <AdditionalIncludeDirectories>$(SolutionDir)res;$(SolutionDir)source;$(SolutionDir)include;%(AdditionalIncludeDirectories)</AdditionalIncludeDirectories>
+-      <PreprocessorDefinitions>RESHADE_GUI;RESHADE_API_LIBRARY_EXPORT;RESHADE_ADDON=2;RESHADE_LOCALIZATION;_HAS_EXCEPTIONS=0;_SILENCE_ALL_CXX17_DEPRECATION_WARNINGS;NDEBUG;%(PreprocessorDefinitions)</PreprocessorDefinitions>
++      <PreprocessorDefinitions>RESHADE_GUI;RESHADE_API_LIBRARY_EXPORT;RESHADE_ADDON=2;RESHADE_MINIMAL_GUI=1;RESHADE_LOCALIZATION;_HAS_EXCEPTIONS=0;_SILENCE_ALL_CXX17_DEPRECATION_WARNINGS;NDEBUG;%(PreprocessorDefinitions)</PreprocessorDefinitions>
+       <DisableSpecificWarnings>6387;26812;28251;%(DisableSpecificWarnings)</DisableSpecificWarnings>
+       <ObjectFileName>$(IntDir)%(RelativeDir)</ObjectFileName>
+       <RuntimeLibrary>MultiThreaded</RuntimeLibrary>
+diff --git a/source/runtime_gui.cpp b/source/runtime_gui.cpp
+index 3217ae06..84372b4b 100644
+--- a/source/runtime_gui.cpp
++++ b/source/runtime_gui.cpp
+@@ -802,7 +802,14 @@ void reshade::runtime::draw_gui()
+ 	if (show_overlay != _show_overlay)
+ 		open_overlay(show_overlay, show_overlay_source);
+ 
++#if RESHADE_MINIMAL_GUI
++	// ACOrigins-DLSS fork: no splash banner and no tutorial. The mod announces itself in its own
++	// overlay and its own log, and a ReShade banner on a mod that does not present itself as
++	// ReShade is just confusing.
++	const bool show_splash_window = false;
++#else
+ 	const bool show_splash_window = _show_splash && (is_loading() || (_reload_count <= 1 && (_last_present_time - _last_reload_time) < std::chrono::seconds(5)) || (!_show_overlay && _tutorial_index == 0 && _input != nullptr));
++#endif
+ 
+ 	// Do not show this message in the same frame the screenshot is taken (so that it won't show up on the GUI screenshot)
+ 	const bool show_screenshot_message = (_show_screenshot_message || !_last_screenshot_save_successful) && !_should_save_screenshot && (_last_present_time - _last_screenshot_time) < std::chrono::seconds(_last_screenshot_save_successful ? 3 : 5);
+@@ -1311,6 +1318,14 @@ void reshade::runtime::draw_gui()
+ 		}
+ 
+ 		const std::pair<std::string, void(runtime::*)()> overlay_callbacks[] = {
++#if RESHADE_MINIMAL_GUI
++			// ACOrigins-DLSS fork: ReShade's own windows are removed so that the only overlay the
++			// player sees is the one registered by an add-on. Nothing else is changed - add-on
++			// support, event dispatch and the hooking layer are untouched, and third-party
++			// add-ons (RenoDX) still load and still draw their own overlays below.
++			// A single null entry keeps this a legal non-zero-size array; both loops skip it.
++			{ std::string(), nullptr }
++#else
+ 			{ _("Home###home"), &runtime::draw_gui_home },
+ #if RESHADE_ADDON
+ 			{ _("Add-ons###addons"), &runtime::draw_gui_addons },
+@@ -1319,6 +1334,7 @@ void reshade::runtime::draw_gui()
+ 			{ _("Statistics###statistics"), &runtime::draw_gui_statistics },
+ 			{ _("Log###log"), &runtime::draw_gui_log },
+ 			{ _("About###about"), &runtime::draw_gui_about }
++#endif
+ 		};
+ 
+ 		const ImGuiID root_space_id = ImGui::GetID("ViewportDockspace");
+@@ -1338,7 +1354,12 @@ void reshade::runtime::draw_gui()
+ 
+ 			// Attach most windows to the main dock space
+ 			for (const std::pair<std::string, void(runtime::*)()> &widget : overlay_callbacks)
++			{
++				if (widget.second == nullptr)
++					continue; // RESHADE_MINIMAL_GUI placeholder
++
+ 				ImGui::DockBuilderDockWindow(widget.first.c_str(), main_space_id);
++			}
+ 
+ #if RESHADE_ADDON
+ 			for (const addon_info &info : addon_loaded_info)
+@@ -1380,6 +1401,9 @@ void reshade::runtime::draw_gui()
+ 
+ 		for (const std::pair<std::string, void(runtime:: *)()> &widget : overlay_callbacks)
+ 		{
++			if (widget.second == nullptr)
++				continue; // RESHADE_MINIMAL_GUI placeholder
++
+ 			if (ImGui::Begin(widget.first.c_str(), nullptr, ImGuiWindowFlags_NoFocusOnAppearing)) // No focus so that window state is preserved between opening/closing the GUI
+ 				(this->*widget.second)();
+ 			ImGui::End();

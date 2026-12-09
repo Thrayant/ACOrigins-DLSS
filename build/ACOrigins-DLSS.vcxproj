@@ -1,0 +1,204 @@
+﻿<?xml version="1.0" encoding="utf-8"?>
+<Project DefaultTargets="Build" ToolsVersion="17.0" xmlns="http://schemas.microsoft.com/developer/msbuild/2003">
+  <ItemGroup Label="ProjectConfigurations">
+    <ProjectConfiguration Include="Debug|x64">
+      <Configuration>Debug</Configuration>
+      <Platform>x64</Platform>
+    </ProjectConfiguration>
+    <ProjectConfiguration Include="Release|x64">
+      <Configuration>Release</Configuration>
+      <Platform>x64</Platform>
+    </ProjectConfiguration>
+  </ItemGroup>
+
+  <PropertyGroup Label="Globals">
+    <VCProjectVersion>17.0</VCProjectVersion>
+    <ProjectGuid>{3F1C8A42-6D9E-4B57-9F2A-0C4E7B5D1A88}</ProjectGuid>
+    <RootNamespace>ACOriginsDLSS</RootNamespace>
+    <WindowsTargetPlatformVersion>10.0</WindowsTargetPlatformVersion>
+    <!-- Where the NVIDIA DLSS SDK lives. It is not redistributed with this project - get it from
+         https://github.com/NVIDIA/DLSS and accept NVIDIA's terms.
+         Resolution order: /p:DlssSdkDir=... on the command line, then the DLSS_SDK_DIR environment
+         variable, then external\dlss-sdk beside this repo. No absolute path is baked in.
+         RepoRoot comes FIRST: MSBuild evaluates properties in order, so a fallback written above
+         it expanded $(RepoRoot) to nothing and pointed at a relative external\dlss-sdk. -->
+    <RepoRoot>$(MSBuildProjectDirectory)\..\</RepoRoot>
+    <DlssSdkDir Condition="'$(DlssSdkDir)'=='' and '$(DLSS_SDK_DIR)'!=''">$(DLSS_SDK_DIR)</DlssSdkDir>
+    <DlssSdkDir Condition="'$(DlssSdkDir)'==''">$(RepoRoot)external\dlss-sdk</DlssSdkDir>
+  </PropertyGroup>
+
+  <Import Project="$(VCTargetsPath)\Microsoft.Cpp.Default.props" />
+
+  <PropertyGroup Label="Configuration">
+    <ConfigurationType>DynamicLibrary</ConfigurationType>
+    <PlatformToolset>v145</PlatformToolset>
+    <CharacterSet>Unicode</CharacterSet>
+  </PropertyGroup>
+  <PropertyGroup Condition="'$(Configuration)'=='Release'" Label="Configuration">
+    <UseDebugLibraries>false</UseDebugLibraries>
+    <WholeProgramOptimization>true</WholeProgramOptimization>
+  </PropertyGroup>
+  <PropertyGroup Condition="'$(Configuration)'=='Debug'" Label="Configuration">
+    <UseDebugLibraries>true</UseDebugLibraries>
+  </PropertyGroup>
+
+  <Import Project="$(VCTargetsPath)\Microsoft.Cpp.props" />
+  <ImportGroup Label="ExtensionSettings" />
+  <ImportGroup Label="PropertySheets">
+    <Import Project="$(UserRootDir)\Microsoft.Cpp.$(Platform).user.props" Condition="exists('$(UserRootDir)\Microsoft.Cpp.$(Platform).user.props')" Label="LocalAppDataPlatform" />
+  </ImportGroup>
+
+  <PropertyGroup>
+    <OutDir>$(RepoRoot)bin\$(Configuration)\</OutDir>
+    <IntDir>$(RepoRoot)obj\$(Configuration)\</IntDir>
+    <!-- ReShade discovers add-ons by extension, not by name. -->
+    <TargetName>ACOrigins-DLSS</TargetName>
+    <TargetExt>.addon64</TargetExt>
+  </PropertyGroup>
+
+  <ItemDefinitionGroup>
+    <ClCompile>
+      <LanguageStandard>stdcpp20</LanguageStandard>
+      <WarningLevel>Level4</WarningLevel>
+      <TreatWarningAsError>true</TreatWarningAsError>
+      <SDLCheck>true</SDLCheck>
+      <ConformanceMode>true</ConformanceMode>
+      <MultiProcessorCompilation>true</MultiProcessorCompilation>
+      <AdditionalIncludeDirectories>$(RepoRoot)src;$(RepoRoot)external\reshade\include;$(RepoRoot)external\reshade;$(RepoRoot)external\imgui;$(DlssSdkDir)\include;%(AdditionalIncludeDirectories)</AdditionalIncludeDirectories>
+      <PreprocessorDefinitions>WIN32_LEAN_AND_MEAN;NOMINMAX;_CRT_SECURE_NO_WARNINGS;%(PreprocessorDefinitions)</PreprocessorDefinitions>
+      <!-- Static CRT: the add-on drops into a game folder with no installer, so it cannot depend
+           on a VC++ redistributable being present. Pairs with nvsdk_ngx_s.lib from Phase 3. -->
+      <RuntimeLibrary Condition="'$(Configuration)'=='Release'">MultiThreaded</RuntimeLibrary>
+      <RuntimeLibrary Condition="'$(Configuration)'=='Debug'">MultiThreadedDebug</RuntimeLibrary>
+      <DebugInformationFormat>ProgramDatabase</DebugInformationFormat>
+    </ClCompile>
+    <ClCompile Condition="'$(Configuration)'=='Release'">
+      <Optimization>MaxSpeed</Optimization>
+      <FunctionLevelLinking>true</FunctionLevelLinking>
+      <IntrinsicFunctions>true</IntrinsicFunctions>
+      <PreprocessorDefinitions>NDEBUG;%(PreprocessorDefinitions)</PreprocessorDefinitions>
+    </ClCompile>
+    <ClCompile Condition="'$(Configuration)'=='Debug'">
+      <Optimization>Disabled</Optimization>
+      <PreprocessorDefinitions>_DEBUG;%(PreprocessorDefinitions)</PreprocessorDefinitions>
+    </ClCompile>
+    <Link>
+      <SubSystem>Windows</SubSystem>
+      <GenerateDebugInformation>true</GenerateDebugInformation>
+      <AdditionalLibraryDirectories>$(DlssSdkDir)\lib\Windows_x86_64\x64;%(AdditionalLibraryDirectories)</AdditionalLibraryDirectories>
+      <!-- _s = static-CRT variant, matching RuntimeLibrary=MultiThreaded above. Linking the _d
+           (dynamic-CRT) build here produces a DLL that needs a VC++ redistributable the user has
+           no installer to provide. -->
+      <AdditionalDependencies>nvsdk_ngx_s.lib;d3d11.lib;dxgi.lib;%(AdditionalDependencies)</AdditionalDependencies>
+    </Link>
+    <Link Condition="'$(Configuration)'=='Release'">
+      <EnableCOMDATFolding>true</EnableCOMDATFolding>
+      <OptimizeReferences>true</OptimizeReferences>
+    </Link>
+  </ItemDefinitionGroup>
+
+  <ItemGroup>
+    <ClCompile Include="$(RepoRoot)src\addon.cpp" />
+    <ClCompile Include="$(RepoRoot)src\capture.cpp" />
+    <ClCompile Include="$(RepoRoot)src\config.cpp" />
+    <ClCompile Include="$(RepoRoot)src\crashguard.cpp" />
+    <ClCompile Include="$(RepoRoot)src\dlss.cpp" />
+    <ClCompile Include="$(RepoRoot)src\interception.cpp" />
+    <ClCompile Include="$(RepoRoot)src\log.cpp" />
+    <ClCompile Include="$(RepoRoot)src\overlay.cpp" />
+    <ClCompile Include="$(RepoRoot)src\paths.cpp" />
+    <ClCompile Include="$(RepoRoot)src\reflex.cpp" />
+    <ClCompile Include="$(RepoRoot)src\samplers.cpp" />
+    <ClCompile Include="$(RepoRoot)src\vignette.cpp" />
+    <ClCompile Include="$(RepoRoot)src\transparency.cpp" />
+  </ItemGroup>
+  <!-- The compute shaders.
+       These used to be compiled by hand and their _cs.h output committed, which meant editing a
+       .hlsl and rebuilding changed nothing at all - silently. FxCompile runs before ClCompile, so
+       each header is regenerated from its source before anything #includes it.
+       ObjectFileOutput is deliberately empty: we want the header, not a .cso beside it. -->
+  <ItemGroup>
+    <FxCompile Include="$(RepoRoot)src\shaders\mv_decode.hlsl">
+      <ShaderType>Compute</ShaderType>
+      <ShaderModel>5.0</ShaderModel>
+      <EntryPointName>main</EntryPointName>
+      <VariableName>g_mv_decode_cs</VariableName>
+      <HeaderFileOutput>$(RepoRoot)src\shaders\mv_decode_cs.h</HeaderFileOutput>
+      <ObjectFileOutput></ObjectFileOutput>
+      <AdditionalOptions>/O3 %(AdditionalOptions)</AdditionalOptions>
+    </FxCompile>
+    <FxCompile Include="$(RepoRoot)src\shaders\vignette_inverse.hlsl">
+      <ShaderType>Compute</ShaderType>
+      <ShaderModel>5.0</ShaderModel>
+      <EntryPointName>CSInverse</EntryPointName>
+      <VariableName>g_vignette_inverse_cs</VariableName>
+      <HeaderFileOutput>$(RepoRoot)src\shaders\vignette_inverse_cs.h</HeaderFileOutput>
+      <ObjectFileOutput></ObjectFileOutput>
+      <AdditionalOptions>/O3 %(AdditionalOptions)</AdditionalOptions>
+    </FxCompile>
+    <FxCompile Include="$(RepoRoot)src\shaders\vignette_apply.hlsl">
+      <ShaderType>Compute</ShaderType>
+      <ShaderModel>5.0</ShaderModel>
+      <EntryPointName>CSApply</EntryPointName>
+      <VariableName>g_vignette_apply_cs</VariableName>
+      <HeaderFileOutput>$(RepoRoot)src\shaders\vignette_apply_cs.h</HeaderFileOutput>
+      <ObjectFileOutput></ObjectFileOutput>
+      <AdditionalOptions>/O3 %(AdditionalOptions)</AdditionalOptions>
+    </FxCompile>
+    <FxCompile Include="$(RepoRoot)src\shaders\rcas.hlsl">
+      <ShaderType>Compute</ShaderType>
+      <ShaderModel>5.0</ShaderModel>
+      <EntryPointName>main</EntryPointName>
+      <VariableName>g_rcas_cs</VariableName>
+      <HeaderFileOutput>$(RepoRoot)src\shaders\rcas_cs.h</HeaderFileOutput>
+      <ObjectFileOutput></ObjectFileOutput>
+      <AdditionalOptions>/O3 %(AdditionalOptions)</AdditionalOptions>
+    </FxCompile>
+    <FxCompile Include="$(RepoRoot)src\shaders\pq_decode.hlsl">
+      <ShaderType>Compute</ShaderType>
+      <ShaderModel>5.0</ShaderModel>
+      <EntryPointName>CSDecode</EntryPointName>
+      <VariableName>g_pq_decode_cs</VariableName>
+      <HeaderFileOutput>$(RepoRoot)src\shaders\pq_decode_cs.h</HeaderFileOutput>
+      <ObjectFileOutput></ObjectFileOutput>
+      <AdditionalOptions>/O3 %(AdditionalOptions)</AdditionalOptions>
+    </FxCompile>
+    <FxCompile Include="$(RepoRoot)src\shaders\pq_encode.hlsl">
+      <ShaderType>Compute</ShaderType>
+      <ShaderModel>5.0</ShaderModel>
+      <EntryPointName>CSEncode</EntryPointName>
+      <VariableName>g_pq_encode_cs</VariableName>
+      <HeaderFileOutput>$(RepoRoot)src\shaders\pq_encode_cs.h</HeaderFileOutput>
+      <ObjectFileOutput></ObjectFileOutput>
+      <AdditionalOptions>/O3 %(AdditionalOptions)</AdditionalOptions>
+    </FxCompile>
+  </ItemGroup>
+
+  <ItemGroup>
+    <ClInclude Include="$(RepoRoot)src\build_info.h" />
+    <ClInclude Include="$(RepoRoot)src\capture.h" />
+    <ClInclude Include="$(RepoRoot)src\config.h" />
+    <ClInclude Include="$(RepoRoot)src\crashguard.h" />
+    <ClInclude Include="$(RepoRoot)src\dlss.h" />
+    <ClInclude Include="$(RepoRoot)src\interception.h" />
+    <ClInclude Include="$(RepoRoot)src\log.h" />
+    <ClInclude Include="$(RepoRoot)src\overlay.h" />
+    <ClInclude Include="$(RepoRoot)src\shaders.h" />
+    <ClInclude Include="$(RepoRoot)src\paths.h" />
+    <ClInclude Include="$(RepoRoot)src\reflex.h" />
+    <ClInclude Include="$(RepoRoot)src\samplers.h" />
+    <ClInclude Include="$(RepoRoot)src\status.h" />
+    <ClInclude Include="$(RepoRoot)src\vignette.h" />
+  </ItemGroup>
+
+  <Import Project="$(VCTargetsPath)\Microsoft.Cpp.targets" />
+  <ImportGroup Label="ExtensionTargets" />
+
+  <!-- Say which SDK the build used, and stop with a readable error when it is not there, instead of
+       a wall of "cannot open include file" from every translation unit. -->
+  <Target Name="CheckDlssSdk" BeforeTargets="ClCompile">
+    <Error Condition="!Exists('$(DlssSdkDir)\include\nvsdk_ngx.h')"
+           Text="DLSS SDK not found at '$(DlssSdkDir)'. Set DLSS_SDK_DIR or pass /p:DlssSdkDir=..." />
+    <Message Importance="high" Text="DLSS SDK: $(DlssSdkDir)" />
+  </Target>
+</Project>
